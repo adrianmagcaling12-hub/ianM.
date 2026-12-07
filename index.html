@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adrian's Restaurant | Fine Dining & Online Ordering</title>
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery 3.7.1 CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">
+        <span class="brand-logo">AR</span>
+        <div class="brand-text">
+          <h1>Adrian's</h1>
+          <small>Restaurant &amp; Bar</small>
+        </div>
+      </a>
+
+      <button type="button" id="mobileNavToggle" class="nav-toggle" aria-label="Toggle Navigation">
+        ☰ Menu
+      </button>
+
+      <nav id="primaryNav" class="primary-nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#menu" class="nav-link">Our Menu</a>
+        <a href="#ordering" class="nav-link">Order Online <span id="cartBadge" class="badge">0</span></a>
+        <a href="#reservation" class="nav-link">Reservation</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
+        <!-- ADMIN BUTTON -->
+        <a href="#admin" id="adminNavBtn" class="nav-link">Admin Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <main>
+    <!-- 1. HOME PAGE -->
+    <section id="home" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="gold-pill">Welcome to Culinary Excellence</span>
+        <h2>Experience Unforgettable Flavors at Adrian's</h2>
+        <p>Indulge in handcrafted gourmet meals, wood-fired pizzas, artisan pastas, and exquisite desserts prepared by our master chefs.</p>
+        <div class="hero-actions">
+          <a href="#ordering" class="btn btn-gold">Order Now</a>
+          <a href="#reservation" class="btn btn-outline-gold">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT US -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="section-tag">Our Story</span>
+          <h2>A Tradition of Passion &amp; Taste</h2>
+          <p>Founded with a deep passion for exceptional gastronomy, Adrian's Restaurant combines traditional culinary artistry with modern elegance. From our locally sourced ingredients to our warm, gold-accented ambiance, every detail is crafted to give you an unforgettable dining experience.</p>
+          <p><strong>Our Mission:</strong> To delight every guest through impeccable service, exquisite flavors, and an atmosphere of refined comfort.</p>
+        </div>
+        <div class="about-images">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant interior ambiance" class="about-img-1" />
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Chef preparing dishes" class="about-img-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR MENU -->
+    <section id="menu" class="section bg-dark-alt">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Discover Our Cuisine</span>
+          <h2>Our Signature Menu</h2>
+          <p class="text-muted">Explore our carefully curated categories crafted to satisfy every craving.</p>
+        </div>
+
+        <!-- Menu Category Tabs -->
+        <div class="menu-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-category="All">All Items</button>
+          <button type="button" class="tab-btn" data-category="Meals">Meals</button>
+          <button type="button" class="tab-btn" data-category="Burgers">Burgers</button>
+          <button type="button" class="tab-btn" data-category="Pizza">Pizza</button>
+          <button type="button" class="tab-btn" data-category="Pasta">Pasta</button>
+          <button type="button" class="tab-btn" data-category="Desserts">Desserts</button>
+          <button type="button" class="tab-btn" data-category="Drinks">Drinks</button>
+        </div>
+
+        <!-- Menu Search Bar -->
+        <div class="menu-search-bar">
+          <input type="search" id="menuSearchInput" placeholder="Search dishes, ingredients..." />
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div id="menuGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. ONLINE ORDERING & CART -->
+    <section id="ordering" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Fast &amp; Convenient</span>
+            <h2>Online Ordering &amp; Cart</h2>
+          </div>
+        </div>
+
+        <div class="ordering-layout">
+          <!-- Cart Items Summary -->
+          <div class="card cart-card">
+            <h3>Your Order Cart</h3>
+            <div id="cartItemsContainer" class="cart-items-list">
+              <p class="text-muted">Your cart is currently empty. Browse the menu above and add items!</p>
+            </div>
+
+            <div class="cart-totals">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₱0.00</span>
+              </div>
+              <div class="total-row">
+                <span>VAT (12%)</span>
+                <span id="cartTax">₱0.00</span>
+              </div>
+              <div class="total-row grand-total">
+                <span>Total Amount</span>
+                <span id="cartGrandTotal">₱0.00</span>
+              </div>
+            </div>
+
+            <button type="button" id="checkoutBtn" class="btn btn-gold btn-full">Proceed to Checkout</button>
+          </div>
+
+          <!-- Checkout / Receipt Form -->
+          <div class="card checkout-card">
+            <h3>Delivery &amp; Checkout Details</h3>
+            <form id="checkoutForm" novalidate>
+              <div class="form-group">
+                <label for="orderName">Full Name *</label>
+                <input type="text" id="orderName" required placeholder="e.g., Juan Dela Cruz" />
+                <span class="error-msg" id="err-orderName"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderPhone">Contact Number *</label>
+                  <input type="tel" id="orderPhone" required placeholder="number of guest"/>
+                  <span class="error-msg" id="err-orderPhone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="orderPayment">Payment Method *</label>
+                  <select id="orderPayment">
+                    <option value="" disabled selected></option>
+                    <option value="GCash">GCash (Simulated)</option>
+                    <option value="Credit Card">Credit Card (Simulated)</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="orderAddress">Delivery Address *</label>
+                <textarea id="orderAddress" rows="2" required placeholder="House No., Street, Barangay, City"></textarea>
+                <span class="error-msg" id="err-orderAddress"></span>
+              </div>
+
+              <div id="receiptOutputBox" class="receipt-box hidden"></div>
+
+              <button type="submit" class="btn btn-red btn-full">Place Order</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESERVATION SECTION -->
+    <section id="reservation" class="section bg-dark-alt">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Book Your Table</span>
+          <h2>Table Reservation</h2>
+          <p class="text-muted">Secure your dining spot in advance for a seamless experience.</p>
+        </div>
+
+        <form id="reservationForm" class="card reservation-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resName">Customer Name *</label>
+              <input type="text" id="resName" required placeholder="e.g., Maria Santos" />
+              <span class="error-msg" id="err-resName"></span>
+            </div>
+            <div class="form-group">
+              <label for="resPhone">Contact Number *</label>
+              <input type="tel" id="resPhone" required placeholder="number of guest" />
+              <span class="error-msg" id="err-resPhone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resDate">Reservation Date *</label>
+              <input type="date" id="resDate" required />
+              <span class="error-msg" id="err-resDate"></span>
+            </div>
+            <div class="form-group">
+              <label for="resTime">Time Slot *</label>
+              <select id="resTime" required>
+                <option value="">-- Select Time Slot --</option>
+                <option value="11:30 AM">11:30 AM (Lunch)</option>
+                <option value="01:00 PM">01:00 PM (Lunch)</option>
+                <option value="05:30 PM">05:30 PM (Early Dinner)</option>
+                <option value="07:00 PM">07:00 PM (Prime Dinner)</option>
+                <option value="08:30 PM">08:30 PM (Late Dinner)</option>
+              </select>
+              <span class="error-msg" id="err-resTime"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resGuests">Number of Guests</label>
+              <input type="number" id="resGuests" min="1" max="12" value="2" required />
+              <span class="error-msg" id="err-resGuests"></span>
+            </div>
+            <div class="form-group">
+              <label for="resNotes">Special Requests (Optional)</label>
+              <input type="text" id="resNotes" placeholder="e.g., Anniversary setup, high chair" />
+            </div>
+          </div>
+
+          <div id="resSuccessMsg" class="alert alert-success hidden"></div>
+
+          <button type="submit" class="btn btn-gold btn-full">Submit Reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT US -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Get in Touch</span>
+          <h2>Contact Us</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-info-card">
+            <h3>Adrian's Restaurant</h3>
+            <p><strong>Address:</strong> 88 Gourmet Avenue, Central Business District, Malolos, Bulacan</p>
+            <p><strong>Phone:</strong> +63 (917) 555-8899</p>
+            <p><strong>Email:</strong> reservations@adriansrestaurant.com</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">Facebook</a>
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="Twitter">Twitter</a>
+            </div>
+          </div>
+
+          <div class="card contact-map-card">
+            <h3>Operating Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday – Thursday:</span> 11:00 AM – 10:00 PM</li>
+              <li><span>Friday – Saturday:</span> 11:00 AM – 11:30 PM</li>
+              <li><span>Sunday:</span> 10:00 AM – 9:30 PM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ADMIN PANEL (Visible after Admin Login) -->
+    <section id="admin" class="section bg-dark-alt hidden">
+      <div class="container">
+        <div class="section-header admin-header-flex">
+          <div>
+            <span class="section-tag">Management Portal</span>
+            <h2>Adrian's Admin Dashboard</h2>
+            <p class="text-muted">View and manage customer reservations and orders.</p>
+          </div>
+          <button type="button" id="adminLogoutBtn" class="btn btn-outline-gold">Logout Admin</button>
+        </div>
+
+        <div class="admin-grid">
+          <div class="card admin-card">
+            <h3>Table Reservations</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Phone</th>
+                    <th>Date &amp; Time</th>
+                    <th>Guests</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReservationsBody">
+                  <tr><td colspan="5" class="text-muted">No reservations yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card admin-card">
+            <h3>Recent Orders</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersBody">
+                  <tr><td colspan="4" class="text-muted">No orders yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <div class="footer-brand">
+        <span class="brand-logo sm">AR</span>
+        <div>
+          <h4>Adrian's Restaurant</h4>
+          <p class="text-muted text-sm">Exquisite dining experience in every bite.</p>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#ordering">Order</a>
+        <a href="#reservation">Reservation</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 Adrian's Restaurant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="adminModalTitle">Admin Login</h3>
+        <button type="button" id="closeAdminModal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="text-muted text-sm">Demo credentials: <strong>admin</strong> / <strong>adrian123</strong></p>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="adminUsername">Username *</label>
+          <input type="text" id="adminUsername" required placeholder="Enter admin username" />
+          <span class="error-msg" id="err-adminUsername"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password *</label>
+          <input type="password" id="adminPassword" required placeholder="Enter password" />
+          <span class="error-msg" id="err-adminPassword"></span>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+  <a href="#" id="accountNavBtn" class="nav-link">Sign In / Sign Up</a>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
